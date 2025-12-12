@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Web Form Assignment</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+
+  <style>
+    .error-text {  
+      color: red;  
+      font-size: 0.9rem;  
+      margin-top: 3px;
+    }
+
+    .error-border {
+      border-color: red !important;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+  <div class="container mt-5">
+    <div class="card shadow">
+      <div class="card-body">
+        <h3 class="mb-4">Interactive Web Form</h3>
+
+        <!-- Username -->
+        <div class="mb-3">
+          <label class="form-label" for="username">Username</label>
+          <input type="text" id="username" class="form-control">
+          <div id="usernameError" class="error-text"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" class="form-control">
+          <div id="emailError" class="error-text"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-control">
+          <div id="passwordError" class="error-text"></div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-3">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="form-control">
+          <div id="confirmPasswordError" class="error-text"></div>
+        </div>
+
+        <!-- Interesting Topics -->
+        <div class="mb-3">
+          <label class="form-label fw-bold me-2">Interesting Topics</label>
+          <span id="topicError" class="error-text ms-1"></span>
+
+          <div class="form-check mt-1">
+            <input class="form-check-input topic" type="checkbox" id="topic1" value="HTML">
+            <label class="form-check-label" for="topic1">HTML</label>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input topic" type="checkbox" id="topic2" value="CSS">
+            <label class="form-check-label" for="topic2">CSS</label>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input topic" type="checkbox" id="topic3" value="JavaScript">
+            <label class="form-check-label" for="topic3">JavaScript</label>
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-3">
+          <label class="form-label fw-bold me-2" for="gender">Gender</label>
+          <span id="genderError" class="error-text ms-1"></span>
+
+          <select id="gender" class="form-select mt-1">
+            <option>--</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <button id="submitBtn" class="btn btn-primary">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Bootstrap JS (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+          crossorigin="anonymous"></script>
+
+  <!-- jQuery validation logic -->
+  <script>
+    $(document).ready(function () {
+
+      $('#submitBtn').on('click', function (e) {
+        e.preventDefault();
+
+        // Clear previous errors
+        $('.error-text').text('');
+        $('.form-control, .form-select').removeClass('error-border');
+
+        let isValid = true;
+
+        // Helper to check empty fields
+        function checkEmpty(inputSelector, errorSelector) {
+          const value = $.trim($(inputSelector).val());
+          if (value === '') {
+            $(inputSelector).addClass('error-border');
+            $(errorSelector).text('this filed must not be empty');
+            isValid = false;
+          }
+        }
+
+        // 1. Check empty username, email, password, confirmPassword
+        checkEmpty('#username', '#usernameError');
+        checkEmpty('#email', '#emailError');
+        checkEmpty('#password', '#passwordError');
+        checkEmpty('#confirmPassword', '#confirmPasswordError');
+
+        // 2. At least one topic selected
+        if ($('.topic:checked').length === 0) {
+          $('#topicError').text('At least one topic must be selected');
+          isValid = false;
+        }
+
+        // 3. Gender must not be "--"
+        if ($('#gender').val() === '--') {
+          $('#genderError').text('please choose your gender');
+          $('#gender').addClass('error-border');
+          isValid = false;
+        }
+
+        // 4. Confirm password must match password
+        const passwordVal = $('#password').val();
+        const confirmVal = $('#confirmPassword').val();
+
+        if (passwordVal !== '' && confirmVal !== '' && passwordVal !== confirmVal) {
+          $('#confirmPassword').addClass('error-border');
+          $('#confirmPasswordError').text('confirmed password mismatched the password');
+          isValid = false;
+        }
+
+        if (isValid) {
+          alert('Form submitted successfully (validation passed).');
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>
+
+
